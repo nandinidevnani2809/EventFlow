@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.eventflow.controller.EventDetailsController"
+            styleClass="dashboard-root"
+            stylesheets="@../css/styles.css">
+
+    <top>
+        <HBox styleClass="form-topbar" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="16" right="24" bottom="16" left="24"/></padding>
+            <Button text="← Back" styleClass="btn-outline-sm" onAction="#goBack"/>
+            <Label text="Event Details" styleClass="page-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox fx:id="editButtonsBox" spacing="8" managed="false" visible="false">
+                <Button text="✏ Edit &amp; Resubmit" styleClass="btn-primary" onAction="#editEvent"/>
+            </HBox>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="form-scroll">
+            <HBox spacing="24" maxWidth="1100" alignment="TOP_LEFT">
+                <padding><Insets top="24" right="32" bottom="24" left="32"/></padding>
+
+                <!-- LEFT: Event info -->
+                <VBox spacing="20" HBox.hgrow="ALWAYS" minWidth="400">
+
+                    <!-- Status -->
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Label fx:id="statusBadge" text="" styleClass="status-badge-large"/>
+                        <Label fx:id="eventTypeBadge" text="" styleClass="type-tag"/>
+                    </HBox>
+
+                    <!-- Title -->
+                    <Label fx:id="titleLabel" text="" styleClass="detail-title" wrapText="true"/>
+
+                    <!-- Meta grid -->
+                    <VBox styleClass="form-section" spacing="12">
+                        <Label text="Event Details" styleClass="section-title"/>
+                        <GridPane hgap="16" vgap="10">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="130"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <Label text="📅 Date"          styleClass="meta-key" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <Label fx:id="dateLabel"       styleClass="meta-val" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="🕐 Time Slot"     styleClass="meta-key" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <Label fx:id="timeLabel"       styleClass="meta-val" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="📍 Venue"         styleClass="meta-key" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <Label fx:id="venueLabel"      styleClass="meta-val" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="👥 Participants"  styleClass="meta-key" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <Label fx:id="participantsLabel" styleClass="meta-val" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                            <Label text="💰 Budget"        styleClass="meta-key" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <Label fx:id="budgetLabel"     styleClass="meta-val" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                            <Label text="👤 Proposed By"   styleClass="meta-key" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                            <Label fx:id="creatorLabel"    styleClass="meta-val" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                            <Label text="📆 Submitted"     styleClass="meta-key" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                            <Label fx:id="submittedLabel"  styleClass="meta-val" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                        </GridPane>
+                    </VBox>
+
+                    <VBox styleClass="form-section" spacing="8">
+                        <Label text="Description" styleClass="section-title"/>
+                        <Label fx:id="descLabel" text="" styleClass="detail-desc" wrapText="true"/>
+                    </VBox>
+
+                </VBox>
+
+                <!-- RIGHT: Workflow tracker -->
+                <VBox spacing="16" minWidth="320" maxWidth="380">
+                    <VBox styleClass="form-section" spacing="12">
+                        <Label text="Approval Workflow" styleClass="section-title"/>
+                        <VBox fx:id="workflowStepsBox" spacing="4"/>
+                    </VBox>
+
+                    <!-- Approval history -->
+                    <VBox styleClass="form-section" spacing="12">
+                        <Label text="Approval History" styleClass="section-title"/>
+                        <VBox fx:id="approvalHistoryBox" spacing="8"/>
+                    </VBox>
+                </VBox>
+
+            </HBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

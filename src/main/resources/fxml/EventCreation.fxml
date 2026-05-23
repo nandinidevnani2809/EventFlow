@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.eventflow.controller.EventCreationController"
+            styleClass="dashboard-root"
+            stylesheets="@../css/styles.css">
+
+    <!-- Top bar -->
+    <top>
+        <HBox styleClass="form-topbar" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="16" right="24" bottom="16" left="24"/></padding>
+            <Button text="← Back" styleClass="btn-outline-sm" onAction="#goBack"/>
+            <Label text="New Event Proposal" styleClass="page-title"/>
+        </HBox>
+    </top>
+
+    <!-- Main form in scroll pane -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="form-scroll">
+            <VBox styleClass="form-container" spacing="24" maxWidth="720" alignment="TOP_CENTER">
+                <padding><Insets top="32" right="48" bottom="32" left="48"/></padding>
+
+                <!-- Conflict Alert (shown when slot is taken) -->
+                <HBox fx:id="conflictAlert" styleClass="alert-error" spacing="12"
+                      alignment="CENTER_LEFT" managed="false" visible="false">
+                    <Label text="⚠" styleClass="alert-icon"/>
+                    <VBox spacing="2">
+                        <Label text="Time Slot Already Booked!" styleClass="alert-title"/>
+                        <Label fx:id="conflictDetail" text="" styleClass="alert-detail" wrapText="true"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Section: Basic Info -->
+                <VBox styleClass="form-section" spacing="16">
+                    <Label text="Event Information" styleClass="section-title"/>
+
+                    <VBox spacing="6">
+                        <Label text="Event Title *" styleClass="field-label"/>
+                        <TextField fx:id="titleField"
+                                   promptText="e.g. Annual Tech Fest 2026"
+                                   styleClass="text-field-styled"/>
+                    </VBox>
+
+                    <VBox spacing="6">
+                        <Label text="Description" styleClass="field-label"/>
+                        <TextArea fx:id="descField"
+                                  promptText="Describe the event purpose, activities, and goals..."
+                                  styleClass="textarea-styled"
+                                  prefRowCount="3"
+                                  wrapText="true"/>
+                    </VBox>
+
+                    <HBox spacing="16">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Event Type *" styleClass="field-label"/>
+                            <ComboBox fx:id="eventTypeCombo"
+                                      promptText="Select type"
+                                      styleClass="combo-styled"
+                                      maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Expected Participants *" styleClass="field-label"/>
+                            <TextField fx:id="participantsField"
+                                       promptText="0"
+                                       styleClass="text-field-styled"/>
+                        </VBox>
+                    </HBox>
+
+                    <HBox spacing="16">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Budget (₹)" styleClass="field-label"/>
+                            <TextField fx:id="budgetField"
+                                       promptText="0.00  (enter 0 for no budget)"
+                                       styleClass="text-field-styled"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Venue *" styleClass="field-label"/>
+                            <TextField fx:id="venueField"
+                                       promptText="e.g. Main Auditorium"
+                                       styleClass="text-field-styled"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Section: Date & Time -->
+                <VBox styleClass="form-section" spacing="16">
+                    <Label text="Date &amp; Time" styleClass="section-title"/>
+
+                    <HBox spacing="16">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Event Date *" styleClass="field-label"/>
+                            <DatePicker fx:id="datePicker"
+                                        promptText="Select date"
+                                        styleClass="datepicker-styled"
+                                        maxWidth="Infinity"/>
+                        </VBox>
+                    </HBox>
+
+                    <HBox spacing="16">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Start Time * (HH:MM)" styleClass="field-label"/>
+                            <TextField fx:id="startTimeField"
+                                       promptText="09:00"
+                                       styleClass="text-field-styled"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="End Time * (HH:MM)" styleClass="field-label"/>
+                            <TextField fx:id="endTimeField"
+                                       promptText="17:00"
+                                       styleClass="text-field-styled"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Late-night indicator -->
+                    <Label fx:id="lateNightHint"
+                           text="ℹ Events ending after 20:00 require Rector approval."
+                           styleClass="hint-text"
+                           managed="false" visible="false"/>
+                </VBox>
+
+                <!-- Conflict check button + result -->
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Button text="🔍 Check Availability"
+                            styleClass="btn-secondary"
+                            onAction="#checkConflict"/>
+                    <Label fx:id="availabilityLabel" text="" styleClass="hint-text"/>
+                </HBox>
+
+                <!-- Buttons -->
+                <HBox spacing="12" alignment="CENTER_RIGHT">
+                    <Button text="Save as Draft"
+                            styleClass="btn-outline"
+                            onAction="#saveDraft"/>
+                    <Button text="Submit for Approval →"
+                            styleClass="btn-primary"
+                            onAction="#submitEvent"
+                            defaultButton="true"/>
+                </HBox>
+
+                <Label fx:id="formErrorLabel" text="" styleClass="error-label"
+                       wrapText="true" managed="false" visible="false"/>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

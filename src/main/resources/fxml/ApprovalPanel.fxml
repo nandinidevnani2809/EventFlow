@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.eventflow.controller.ApprovalPanelController"
+            styleClass="dashboard-root"
+            stylesheets="@../css/styles.css">
+
+    <top>
+        <HBox styleClass="form-topbar" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="16" right="24" bottom="16" left="24"/></padding>
+            <Button text="← Back" styleClass="btn-outline-sm" onAction="#goBack"/>
+            <Label text="Approval Panel" styleClass="page-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="roleLabel" text="" styleClass="role-badge"/>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.42" styleClass="approval-split">
+
+            <!-- LEFT: Pending events list -->
+            <VBox styleClass="approval-list-panel" spacing="0">
+                <HBox styleClass="panel-header" alignment="CENTER_LEFT" spacing="12">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                    <Label text="📋 Pending Events" styleClass="panel-title"/>
+                    <Label fx:id="pendingCountLabel" text="(0)" styleClass="count-badge"/>
+                </HBox>
+
+                <!-- Filter bar -->
+                <HBox styleClass="filter-bar" spacing="8" alignment="CENTER_LEFT">
+                    <padding><Insets top="8" right="12" bottom="8" left="12"/></padding>
+                    <TextField fx:id="searchField"
+                               promptText="Search events..."
+                               styleClass="text-field-styled"
+                               HBox.hgrow="ALWAYS"/>
+                    <Button text="🔍" styleClass="btn-icon" onAction="#filterEvents"/>
+                </HBox>
+
+                <ListView fx:id="eventListView"
+                          styleClass="event-list"
+                          VBox.vgrow="ALWAYS"/>
+            </VBox>
+
+            <!-- RIGHT: Event detail + approval action -->
+            <VBox styleClass="approval-detail-panel" spacing="0">
+
+                <!-- Placeholder when nothing is selected -->
+                <VBox fx:id="placeholderPane"
+                      alignment="CENTER" spacing="16"
+                      VBox.vgrow="ALWAYS">
+                    <Label text="📂" styleClass="placeholder-icon"/>
+                    <Label text="Select an event to review" styleClass="placeholder-text"/>
+                </VBox>
+
+                <!-- Detail view (shown when event selected) -->
+                <ScrollPane fx:id="detailScrollPane"
+                            fitToWidth="true"
+                            managed="false" visible="false"
+                            VBox.vgrow="ALWAYS">
+                    <VBox spacing="20">
+                        <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+                        <!-- Status badge -->
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label fx:id="detailStatus"  text=""  styleClass="status-badge-large"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="detailEventType" text="" styleClass="type-tag"/>
+                        </HBox>
+
+                        <!-- Title -->
+                        <Label fx:id="detailTitle" text="" styleClass="detail-title" wrapText="true"/>
+
+                        <!-- Meta info grid -->
+                        <GridPane styleClass="detail-meta-grid" hgap="16" vgap="10">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="110"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <Label text="📅 Date"          styleClass="meta-key" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <Label fx:id="detailDate"      styleClass="meta-val" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="🕐 Time"          styleClass="meta-key" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <Label fx:id="detailTime"      styleClass="meta-val" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="📍 Venue"         styleClass="meta-key" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <Label fx:id="detailVenue"     styleClass="meta-val" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="👥 Participants"  styleClass="meta-key" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <Label fx:id="detailParticipants" styleClass="meta-val" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                            <Label text="💰 Budget"        styleClass="meta-key" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <Label fx:id="detailBudget"    styleClass="meta-val" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                            <Label text="👤 Proposed by"   styleClass="meta-key" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                            <Label fx:id="detailCreator"   styleClass="meta-val" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <!-- Description -->
+                        <VBox spacing="6" styleClass="detail-desc-box">
+                            <Label text="Description" styleClass="detail-section-label"/>
+                            <Label fx:id="detailDescription" text="" styleClass="detail-desc" wrapText="true"/>
+                        </VBox>
+
+                        <!-- Workflow Progress -->
+                        <VBox spacing="8" styleClass="detail-desc-box">
+                            <Label text="Workflow Progress" styleClass="detail-section-label"/>
+                            <VBox fx:id="workflowProgressBox" spacing="6"/>
+                        </VBox>
+
+                        <Separator/>
+
+                        <!-- Approval Action -->
+                        <VBox styleClass="approval-action-box" spacing="12">
+                            <Label text="Your Decision" styleClass="detail-section-label"/>
+
+                            <VBox spacing="6">
+                                <Label text="Comments (optional)" styleClass="field-label"/>
+                                <TextArea fx:id="commentField"
+                                          promptText="Add any comments or feedback..."
+                                          prefRowCount="3"
+                                          wrapText="true"
+                                          styleClass="textarea-styled"/>
+                            </VBox>
+
+                            <HBox spacing="12" alignment="CENTER_RIGHT">
+                                <Button text="↩ Request Changes"
+                                        styleClass="btn-changes"
+                                        onAction="#requestChanges"/>
+                                <Button text="✘ Reject"
+                                        styleClass="btn-danger"
+                                        onAction="#rejectEvent"/>
+                                <Button text="✔ Approve"
+                                        styleClass="btn-success"
+                                        onAction="#approveEvent"/>
+                            </HBox>
+                        </VBox>
+
+                    </VBox>
+                </ScrollPane>
+
+            </VBox>
+        </SplitPane>
+    </center>
+
+</BorderPane>

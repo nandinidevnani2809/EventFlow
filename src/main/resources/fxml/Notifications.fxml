@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.eventflow.controller.NotificationController"
+            styleClass="dashboard-root"
+            stylesheets="@../css/styles.css">
+
+    <top>
+        <HBox styleClass="form-topbar" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="16" right="24" bottom="16" left="24"/></padding>
+            <Button text="← Back" styleClass="btn-outline-sm" onAction="#goBack"/>
+            <Label text="🔔 Notifications" styleClass="page-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Mark All as Read" styleClass="btn-outline-sm" onAction="#markAllRead"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox styleClass="form-container" spacing="0">
+            <padding><Insets top="24" right="32" bottom="24" left="32"/></padding>
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="form-scroll">
+                <VBox fx:id="notifContainer" spacing="10">
+                    <padding><Insets top="4" right="4" bottom="4" left="4"/></padding>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

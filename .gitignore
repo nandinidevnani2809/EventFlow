@@ -1,0 +1,28 @@
+target/
+bin/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+
+# Eclipse
+.settings/
+.project
+.classpath
+.factorypath
+
+# Local Maven
+apache-maven-3.9.6/
+maven.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Database config (optional, but recommended to keep local)
+# src/main/resources/db.properties

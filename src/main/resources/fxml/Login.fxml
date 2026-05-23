@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.eventflow.controller.LoginController"
+           styleClass="login-root"
+           stylesheets="@../css/styles.css">
+
+    <!-- Background gradient overlay -->
+    <VBox alignment="CENTER" styleClass="login-container">
+
+        <!-- Logo / Brand header -->
+        <VBox alignment="CENTER" spacing="8" styleClass="login-brand">
+            <Label text="🎓" styleClass="login-logo"/>
+            <Label text="EventFlow" styleClass="login-title"/>
+            <Label text="Smart Event Approval Workflow" styleClass="login-subtitle"/>
+        </VBox>
+
+        <!-- Login Card -->
+        <VBox styleClass="login-card" spacing="20" maxWidth="420">
+            <padding>
+                <Insets top="36" right="36" bottom="36" left="36"/>
+            </padding>
+
+            <Label text="Sign In" styleClass="login-card-title"/>
+
+            <!-- Error message -->
+            <Label fx:id="errorLabel" text="" styleClass="error-label" wrapText="true" managed="false" visible="false"/>
+
+            <!-- Email field -->
+            <VBox spacing="6">
+                <Label text="Email Address" styleClass="field-label"/>
+                <TextField fx:id="emailField"
+                           promptText="your.email@college.edu"
+                           styleClass="text-field-styled"/>
+            </VBox>
+
+            <!-- Password field -->
+            <VBox spacing="6">
+                <Label text="Password" styleClass="field-label"/>
+                <PasswordField fx:id="passwordField"
+                               promptText="••••••••"
+                               styleClass="text-field-styled"/>
+            </VBox>
+
+            <!-- Login button -->
+            <Button fx:id="loginButton"
+                    text="Sign In →"
+                    onAction="#handleLogin"
+                    styleClass="btn-primary"
+                    maxWidth="Infinity"
+                    defaultButton="true"/>
+
+            <!-- Divider -->
+            <Separator/>
+
+            <!-- Quick login hints -->
+            <VBox spacing="4" alignment="CENTER">
+                <Label text="Demo Credentials" styleClass="hint-title"/>
+                <Label text="club@college.edu  •  password123" styleClass="hint-text"/>
+                <Label text="All roles share the same password" styleClass="hint-text"/>
+            </VBox>
+
+        </VBox>
+
+        <!-- Footer -->
+        <Label text="Smart Event Approval Workflow System © 2026"
+               styleClass="login-footer"/>
+
+    </VBox>
+</StackPane>

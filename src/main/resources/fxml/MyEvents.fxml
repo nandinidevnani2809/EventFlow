@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.eventflow.controller.MyEventsController"
+            styleClass="dashboard-root"
+            stylesheets="@../css/styles.css">
+
+    <top>
+        <HBox styleClass="form-topbar" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="16" right="24" bottom="16" left="24"/></padding>
+            <Button text="← Back" styleClass="btn-outline-sm" onAction="#goBack"/>
+            <Label text="My Events" styleClass="page-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="➕ New Event" styleClass="btn-primary" onAction="#createNew"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox styleClass="form-container" spacing="0">
+            <padding><Insets top="24" right="32" bottom="24" left="32"/></padding>
+
+            <!-- Filter bar -->
+            <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-padding: 0 0 16 0;">
+                <TextField fx:id="searchField"
+                           promptText="Search my events..."
+                           styleClass="text-field-styled"
+                           prefWidth="280"/>
+                <ComboBox fx:id="statusFilter"
+                          promptText="Filter by Status"
+                          styleClass="combo-styled"
+                          prefWidth="180"/>
+                <Button text="🔍 Filter" styleClass="btn-secondary" onAction="#applyFilter"/>
+                <Button text="✕ Clear" styleClass="btn-outline-sm" onAction="#clearFilter"/>
+            </HBox>
+
+            <!-- Event cards scroll area -->
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="form-scroll">
+                <VBox fx:id="eventsContainer" spacing="12">
+                    <padding><Insets top="4" right="4" bottom="4" left="4"/></padding>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

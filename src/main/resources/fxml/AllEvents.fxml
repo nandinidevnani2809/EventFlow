@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.eventflow.controller.AllEventsController"
+            styleClass="dashboard-root"
+            stylesheets="@../css/styles.css">
+
+    <top>
+        <HBox styleClass="form-topbar" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="16" right="24" bottom="16" left="24"/></padding>
+            <Button text="← Back" styleClass="btn-outline-sm" onAction="#goBack"/>
+            <Label text="All Events" styleClass="page-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="countLabel" text="0 events" styleClass="hint-text"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox styleClass="form-container" spacing="0">
+            <padding><Insets top="20" right="32" bottom="20" left="32"/></padding>
+
+            <!-- Filters -->
+            <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-padding: 0 0 16 0;">
+                <TextField fx:id="searchField"
+                           promptText="Search events..."
+                           styleClass="text-field-styled"
+                           prefWidth="240"/>
+                <ComboBox fx:id="statusFilter" promptText="Status"
+                          styleClass="combo-styled" prefWidth="160"/>
+                <ComboBox fx:id="typeFilter"   promptText="Type"
+                          styleClass="combo-styled" prefWidth="140"/>
+                <Button text="🔍 Filter"  styleClass="btn-secondary" onAction="#applyFilter"/>
+                <Button text="✕ Clear"    styleClass="btn-outline-sm" onAction="#clearFilter"/>
+            </HBox>
+
+            <!-- Table -->
+            <TableView fx:id="eventsTable" VBox.vgrow="ALWAYS" styleClass="event-list">
+                <columns>
+                    <TableColumn fx:id="colTitle"       text="Event Title"   prefWidth="220"/>
+                    <TableColumn fx:id="colDate"        text="Date"          prefWidth="100"/>
+                    <TableColumn fx:id="colTime"        text="Time"          prefWidth="130"/>
+                    <TableColumn fx:id="colVenue"       text="Venue"         prefWidth="160"/>
+                    <TableColumn fx:id="colType"        text="Type"          prefWidth="100"/>
+                    <TableColumn fx:id="colStatus"      text="Status"        prefWidth="130"/>
+                    <TableColumn fx:id="colCreator"     text="Proposed By"   prefWidth="150"/>
+                    <TableColumn fx:id="colBudget"      text="Budget"        prefWidth="100"/>
+                    <TableColumn fx:id="colActions"     text="Actions"       prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.eventflow.controller.DashboardController"
+            styleClass="dashboard-root"
+            stylesheets="@../css/styles.css">
+
+    <!-- ── TOP NAV BAR ──────────────────────────────────────────────────── -->
+    <top>
+        <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="14" right="24" bottom="14" left="24"/></padding>
+
+            <Label text="🎓 EventFlow" styleClass="navbar-brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Notification bell -->
+            <Button fx:id="notifButton"
+                    text="🔔"
+                    styleClass="navbar-icon-btn"
+                    onAction="#showNotifications"/>
+            <Label fx:id="notifBadge"
+                   text="0"
+                   styleClass="notif-badge"
+                   visible="false"/>
+
+            <!-- User info -->
+            <VBox alignment="CENTER_RIGHT" spacing="2">
+                <Label fx:id="userNameLabel"  text="User Name"  styleClass="navbar-user-name"/>
+                <Label fx:id="userRoleLabel"  text="Role"       styleClass="navbar-user-role"/>
+            </VBox>
+
+            <!-- Logout -->
+            <Button text="Logout"
+                    styleClass="btn-outline-sm"
+                    onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <!-- ── LEFT SIDEBAR ─────────────────────────────────────────────────── -->
+    <left>
+        <VBox styleClass="sidebar" spacing="8" minWidth="200" maxWidth="220">
+            <padding><Insets top="24" right="12" bottom="24" left="12"/></padding>
+
+            <Label text="NAVIGATION" styleClass="sidebar-section-label"/>
+
+            <Button fx:id="btnDashboard"
+                    text="📅  Dashboard"
+                    styleClass="sidebar-btn, sidebar-btn-active"
+                    maxWidth="Infinity"
+                    onAction="#showCalendar"/>
+            <Button fx:id="btnMyEvents"
+                    text="📋  My Events"
+                    styleClass="sidebar-btn"
+                    maxWidth="Infinity"
+                    onAction="#showMyEvents"/>
+            <Button fx:id="btnNewEvent"
+                    text="➕  New Event"
+                    styleClass="sidebar-btn"
+                    maxWidth="Infinity"
+                    onAction="#showNewEvent"/>
+            <Button fx:id="btnApprovals"
+                    text="✅  Approvals"
+                    styleClass="sidebar-btn"
+                    maxWidth="Infinity"
+                    onAction="#showApprovals"/>
+            <Button fx:id="btnAllEvents"
+                    text="🌐  All Events"
+                    styleClass="sidebar-btn"
+                    maxWidth="Infinity"
+                    onAction="#showAllEvents"/>
+
+            <Separator/>
+            <Label text="STATS" styleClass="sidebar-section-label"/>
+
+            <VBox styleClass="stat-card" spacing="4">
+                <Label text="Pending" styleClass="stat-label"/>
+                <Label fx:id="statPending" text="—" styleClass="stat-value-yellow"/>
+            </VBox>
+            <VBox styleClass="stat-card" spacing="4">
+                <Label text="Approved" styleClass="stat-label"/>
+                <Label fx:id="statApproved" text="—" styleClass="stat-value-green"/>
+            </VBox>
+            <VBox styleClass="stat-card" spacing="4">
+                <Label text="Rejected" styleClass="stat-label"/>
+                <Label fx:id="statRejected" text="—" styleClass="stat-value-red"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- ── MAIN CONTENT ──────────────────────────────────────────────────── -->
+    <center>
+        <VBox styleClass="main-content" spacing="0">
+
+            <!-- Calendar header -->
+            <HBox styleClass="calendar-header" alignment="CENTER_LEFT" spacing="16">
+                <padding><Insets top="16" right="24" bottom="16" left="24"/></padding>
+
+                <Button text="◀" styleClass="btn-nav" onAction="#prevMonth"/>
+                <Label fx:id="monthYearLabel" text="April 2026" styleClass="calendar-month-label"/>
+                <Button text="▶" styleClass="btn-nav" onAction="#nextMonth"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Legend -->
+                <HBox spacing="12" alignment="CENTER">
+                    <Label text="● Approved"  styleClass="legend-approved"/>
+                    <Label text="● Pending"   styleClass="legend-pending"/>
+                    <Label text="● Rejected"  styleClass="legend-rejected"/>
+                    <Label text="● Changes"   styleClass="legend-changes"/>
+                </HBox>
+
+                <Button text="📄 Export PDF" styleClass="btn-secondary" onAction="#exportPDF"/>
+            </HBox>
+
+            <!-- Day-of-week headers -->
+            <GridPane fx:id="calDayHeaders" styleClass="cal-day-headers">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="14.28"/>
+                    <ColumnConstraints percentWidth="14.28"/>
+                    <ColumnConstraints percentWidth="14.28"/>
+                    <ColumnConstraints percentWidth="14.28"/>
+                    <ColumnConstraints percentWidth="14.28"/>
+                    <ColumnConstraints percentWidth="14.28"/>
+                    <ColumnConstraints percentWidth="14.28"/>
+                </columnConstraints>
+                <Label text="SUN" GridPane.columnIndex="0" styleClass="cal-dow"/>
+                <Label text="MON" GridPane.columnIndex="1" styleClass="cal-dow"/>
+                <Label text="TUE" GridPane.columnIndex="2" styleClass="cal-dow"/>
+                <Label text="WED" GridPane.columnIndex="3" styleClass="cal-dow"/>
+                <Label text="THU" GridPane.columnIndex="4" styleClass="cal-dow"/>
+                <Label text="FRI" GridPane.columnIndex="5" styleClass="cal-dow"/>
+                <Label text="SAT" GridPane.columnIndex="6" styleClass="cal-dow"/>
+            </GridPane>
+
+            <!-- Calendar grid – populated programmatically -->
+            <GridPane fx:id="calendarGrid" styleClass="calendar-grid" VBox.vgrow="ALWAYS">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="14.28" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="14.28" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="14.28" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="14.28" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="14.28" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="14.28" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="14.28" hgrow="ALWAYS"/>
+                </columnConstraints>
+            </GridPane>
+
+        </VBox>
+    </center>
+
+    <!-- ── BOTTOM STATUS BAR ─────────────────────────────────────────────── -->
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_LEFT" spacing="12">
+            <padding><Insets top="8" right="16" bottom="8" left="16"/></padding>
+            <Label fx:id="statusBarLabel" text="Welcome to EventFlow" styleClass="status-bar-text"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="clockLabel" text="" styleClass="status-bar-clock"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
